@@ -1,0 +1,8 @@
+# Open-source AI integration pilot
+Additive, disabled by default. Existing core.py and its endpoint stay unchanged. New local_gateway supports explicit Lemonade, llama.cpp, vLLM and Ollama OpenAI-compatible loopback transports. No automatic fallback, installation, model download, proxy, remote endpoint, execution or hosted authorization. Call only from an authorized local process. Actual inference and model/server compatibility are not verified. Tokenizer adapters accept reviewed local assets or an already-initialized offline tiktoken encoding. Do not load arbitrary custom tokenizer code.
+
+Model candidates: OpenAI gpt-oss-20b/120b (Apache-2.0 weights, applicable use policy), Qwen2.5-Omni (review checkpoint and code licenses), Qwen reasoning/MoE variants (review each checkpoint). Keep weights outside Git; pin revision and hash; verify hardware and memory before loading. Native multimodality requires a compatible model processor, not concatenation of arbitrary embeddings. The pilot is text-only.
+
+Upstream code: https://github.com/openai/gpt-oss ; https://github.com/QwenLM/Qwen2.5-Omni ; https://github.com/openai/tiktoken ; https://github.com/huggingface/tokenizers ; https://github.com/google/sentencepiece ; https://github.com/lemonade-sdk/lemonade ; https://github.com/ggml-org/llama.cpp ; https://github.com/vllm-project/vllm ; https://github.com/ollama/ollama . Review exact commits, licenses, notices, SBOM and security before installing or distributing. No upstream source or weights vendored by this change.
+
+Run python -m unittest discover -s tests -v. Synthetic transport tests are not live inference. The full multimodal, streaming, tool, training and hosted API features remain pending.
