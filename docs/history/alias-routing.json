@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "repository": "Bowc92/Adapt2us-ai",
+  "productId": "ai",
+  "scope": "historical-routing-only; preserve existing source and architecture",
+  "primaryRecords": [
+    {
+      "id": "P019",
+      "name": "Super AI",
+      "aliasesVerbatim": "Super AI",
+      "role": "primary-owner",
+      "resolution": "routed"
+    },
+    {
+      "id": "P020",
+      "name": "Adaptive intelligence models",
+      "aliasesVerbatim": "Ensemble, model router, local reasoning and supervised improvement",
+      "role": "primary-owner",
+      "resolution": "routed"
+    }
+  ],
+  "relatedRecords": [
+    {
+      "id": "P041",
+      "name": "Open-source AI landscape audit",
+      "role": "reference-only"
+    }
+  ],
+  "aliasGroups": [
+    {
+      "aliases": [
+        "Super AI",
+        "Forge AI",
+        "Forge Nano",
+        "Forge Standard",
+        "Forge Pro",
+        "Forge Workstation",
+        "Model Mesh"
+      ],
+      "role": "current-destination-or-custody",
+      "note": "Forge AI spans independent components; tiers are targets"
+    },
+    {
+      "aliases": [
+        "OmniVal",
+        "OmniView",
+        "ACAOS",
+        "Adaptive Cognitive Asset Operating System",
+        "OmniVAL-OS",
+        "OmniVAL BuildKit",
+        "VELA Project Lab v0.1",
+        "VELA Forge"
+      ],
+      "role": "integration-reference",
+      "note": "owner confirmed OmniVal is VELA; module boundaries unverified"
+    },
+    {
+      "aliases": [
+        "Lemonade",
+        "AMD Lemonade"
+      ],
+      "role": "current-destination-or-custody",
+      "note": "provider adapter; preserve existing site PR"
+    }
+  ],
+  "architecture": {
+    "path": "docs/history/CONSOLIDATED_ARCHITECTURE.md",
+    "baselineBlobSha": "0cebc615effddb461cfad0526fb549997647f766"
+  },
+  "rule": "Historical names are discovery keys, not separate products or proof of migrated code. Keep original branches, source, licenses and existing behavior. Do not change runtime or publish private archives based on this index."
+}
