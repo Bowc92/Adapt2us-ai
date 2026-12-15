@@ -18,6 +18,8 @@ def local_request(path, payload=None, *, opener=None):
     request = Request(f"http://127.0.0.1:{port}/api/v1{path}",
                       data=data, headers={"Content-Type":"application/json",
                       "Accept":"application/json"}, method="GET" if data is None else "POST")
+    if key := os.environ.get("LEMONADE_API_KEY"):
+        request.add_header("Authorization", "Bearer " + key)
     client = opener if opener is not None else build_opener(ProxyHandler({}), NoRedirect())
     with client.open(request, timeout=60) as response:
         data = response.read(1_000_001)
@@ -26,6 +28,8 @@ def local_request(path, payload=None, *, opener=None):
         return json.loads(data)
 
 def local_transport(payload):
+    if payload.get("model") not in local_models():
+        raise ValueError("Choose a downloaded local chat model; cloud and collection models are disabled")
     return local_request("/chat/completions", payload)
 
 def local_models(transport=local_request):
@@ -35,7 +39,11 @@ def local_models(transport=local_request):
         raise ValueError("Unexpected model directory")
     return sorted({row["id"] for row in rows
                    if isinstance(row, dict) and isinstance(row.get("id"), str)
-                   and 0 < len(row["id"]) <= 128})
+                   and 0 < len(row["id"]) <= 128
+                   and row.get("downloaded") is True
+                   and row.get("recipe") in {"llamacpp", "flm", "ryzenai", "oga"}
+                   and not row.get("cloud_provider")
+                   and isinstance(row.get("labels"), list) and "chat" in row["labels"]})
 
 def chat(messages, model, *, provider="lemonade", transport=local_transport):
     if provider != "lemonade":
