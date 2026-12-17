@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091426"><meta name="description" content="Chat with a model on your device or connect a model endpoint you control. Export your conversation when you are ready.">
+<title>Open chat</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head><body>
+<a class="skip" href="#message">Skip to message</a>
+<header><a class="brand" href="/" aria-label="Chat home"><span id="mark" aria-hidden="true">✦</span><b>Open chat</b></a>
+<div class="tools"><button id="connect" aria-haspopup="dialog"><span class="dot"></span><span id="connected">Connect AI</span><span aria-hidden="true">⌄</span></button><button id="save" disabled>Export</button><button id="clear">New chat</button></div></header>
+<main id="main">
+<div id="intro">
+<div class="eyebrow"><span></span> Your model, your choice</div>
+<h1>What are we<br>working on?</h1>
+<p>Connect your own AI or use a model on this device.<br class="wide"> Conversations stay in this tab until you export them.</p>
+<div id="ideas"><button data-prompt="Help me make a plan for "><span aria-hidden="true">↗</span> Make a plan</button><button data-prompt="Rewrite this for clarity. Keep the original meaning. "><span aria-hidden="true">✎</span> Improve writing</button><button data-prompt="Explain this in plain English with an example. "><span aria-hidden="true">◎</span> Explain a topic</button></div>
+</div>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
+<div id="composer">
+<form id="chat"><label for="message" class="sr">Message</label>
+<textarea id="message" rows="2" placeholder="Ask a question or paste some text…" required maxlength="1800"></textarea>
+<div class="row"><small id="target">Choose a connection before sending</small><button class="primary" id="send" type="submit">Send <span aria-hidden="true">↑</span></button><button type="button" hidden id="stop">Stop</button></div></form>
+<p id="notice" role="status"></p>
+</div></main>
+<footer><span>AI can make mistakes. Check important details.</span><a id="source" href="/LICENSE">Open source · MIT</a></footer>
+<dialog id="settings" aria-labelledby="options"><div class="row"><h2 id="options">Connect your AI</h2><button id="close" aria-label="Close settings">×</button></div>
+<form id="providers">
+<label for="provider">Connection</label>
+<select id="provider"><option value="browser">On this device · browser AI</option><option value="ollama">Ollama · local model</option><option value="compatible">My AI · compatible endpoint</option><option value="server" id="server-option" hidden>ADAPT2US server · private access</option></select>
+<p id="detail"></p>
+<div id="server-fields" hidden><p id="light" role="status"></p><label id="code-label">One-time code<input type="password" id="code" autocomplete="one-time-code" maxlength="36" placeholder="From the server desktop"></label><button type="button" id="logout" hidden>Sign out of server</button></div>
+<div id="endpoint-fields" hidden><label id="address">Chat endpoint<input type="url" id="endpoint" placeholder="https://your-host.example/v1/chat/completions" spellcheck="false" autocomplete="off"></label>
+<label>Model name<input id="model" maxlength="120" placeholder="Name of your installed model" autocomplete="off" spellcheck="false"></label>
+<label id="secret">API key, if required<input type="password" id="key" maxlength="4096" autocomplete="off"></label></div>
+<p id="privacy">Your browser sends recent messages directly to the chosen provider. It may store them or charge for usage. Never use a shared or privileged key.</p>
+<p id="warning" role="alert"></p>
+<button class="primary" id="use" type="submit">Use connection</button><small>Switching connections clears the conversation.</small>
+</form></dialog>
+</body></html>
