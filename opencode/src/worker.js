@@ -53,6 +53,11 @@ a.alt{background:transparent;color:#7dd3fc;border:1px solid #0ea5e9}li{margin:.3
 <li>Default-deny internet egress with an allowlist; resource caps and idle sleep</li>
 <li>Workspace persists via Git + cloud backup; approvals before destructive actions; audit receipts</li></ul>
 <p class="dim"><b>Honest status:</b> this page and the model catalog are live. Sandbox launch opens in Early Access once the container runtime is provisioned on our Cloudflare account — we will not fake a terminal before then.</p></details>
+<details class="card"><summary><b>How we compare</b> — system around the models</summary>
+<p>Raw intelligence comes from the routed model you pick. ADAPT2US adds what single-model tools don't: your own sandbox, persistent memory, approvals, receipts, any-model/BYOK routing, and your whole business (CRM, Mail, Wall, Field Services, Bible) connected in one Workspace.</p>
+<ul><li>vs Claude Code / Codex: not locked to one model; per-user cloud sandbox</li>
+<li>vs Grok / DeepSeek: coding agent + memory + tools + business operation, not just chat/API</li>
+<li>Honest limit: browser/computer use and realtime voice are Early Access roadmap, not claimed live</li></ul></details>
 <p><a class="btn" href="https://ai.adapt2us.com/app/sign-up">Create account</a>
 <a class="btn alt" href="https://ai.adapt2us.com/app/sign-in">Sign in</a>
 <a class="btn alt" href="https://ai.adapt2us.com/">Back to AI Studio</a></p>
